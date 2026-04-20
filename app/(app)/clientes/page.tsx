@@ -16,7 +16,7 @@ export default async function ClientesPage({
 
   let query = supabase
     .from("clientes")
-    .select("id, numero_verificador, nome, tipo_pessoa, telefone, email, bairro:bairros(nome), segmento:segmentos(nome)")
+    .select("id, numero_verificador, nome, tipo_pessoa, telefone, email, bairro_texto, segmento_texto, bairro:bairros(nome), segmento:segmentos(nome)")
     .order("nome");
 
   if (q) query = query.ilike("nome", `%${q}%`);
@@ -92,7 +92,7 @@ export default async function ClientesPage({
                           {c.numero_verificador} · {c.tipo_pessoa}
                         </div>
                         <div className="mt-1 truncate text-xs text-slate-600">
-                          {c.bairro?.nome ?? "—"} · {c.segmento?.nome ?? "—"}
+                          {c.bairro?.nome ?? c.bairro_texto ?? "—"} · {c.segmento?.nome ?? c.segmento_texto ?? "—"}
                         </div>
                         {c.telefone && (
                           <div className="mt-1 text-xs text-slate-500">{c.telefone}</div>
@@ -129,8 +129,8 @@ export default async function ClientesPage({
                         </Link>
                       </td>
                       <td className="px-5 py-3 text-slate-600">{c.tipo_pessoa}</td>
-                      <td className="px-5 py-3 text-slate-600">{c.bairro?.nome ?? "—"}</td>
-                      <td className="px-5 py-3 text-slate-600">{c.segmento?.nome ?? "—"}</td>
+                      <td className="px-5 py-3 text-slate-600">{c.bairro?.nome ?? c.bairro_texto ?? "—"}</td>
+                      <td className="px-5 py-3 text-slate-600">{c.segmento?.nome ?? c.segmento_texto ?? "—"}</td>
                       <td className="px-5 py-3 text-slate-600">{c.telefone ?? "—"}</td>
                     </tr>
                   ))}

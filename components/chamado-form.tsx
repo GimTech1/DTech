@@ -77,8 +77,9 @@ export function ChamadoForm({
     setErr(null);
     if (!form.cliente_id) { setErr("Selecione um cliente"); return; }
     const supabase = createClient();
+    const { id: _id, numero: _numero, ...rest } = form;
     const payload = {
-      ...form,
+      ...rest,
       atendente_id: form.atendente_id || null,
       tecnico_id: form.tecnico_id || null,
       tipo_servico_id: form.tipo_servico_id || null,

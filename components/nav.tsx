@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { Home, Users, Wrench, LogOut, Menu, X, UserCog, Briefcase, ListChecks } from "lucide-react";
+import { Home, Users, Wrench, LogOut, Menu, X, UserCog, Briefcase, ListChecks, MapPin, Tags } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +17,8 @@ const links = [
 const configLinks = [
   { href: "/cargos", label: "Cargos", icon: Briefcase },
   { href: "/tipos-servico", label: "Tipos de Serviço", icon: ListChecks },
+  { href: "/bairros", label: "Bairros", icon: MapPin },
+  { href: "/segmentos", label: "Segmentos", icon: Tags },
 ];
 
 export function Nav({ userName }: { userName: string }) {

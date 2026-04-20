@@ -35,6 +35,7 @@ export type ClienteFormValues = {
   cargo_contato?: string | null;
   setor_contato?: string | null;
   segmento_id?: number | null;
+  segmento_texto?: string | null;
   observacoes?: string | null;
 };
 
@@ -76,7 +77,9 @@ export function ClienteForm({
     const payload = {
       ...form,
       bairro_id: form.bairro_id || null,
+      bairro_texto: form.bairro_id ? null : (form.bairro_texto?.trim() || null),
       segmento_id: form.segmento_id || null,
+      segmento_texto: form.segmento_id ? null : (form.segmento_texto?.trim() || null),
       google_maps_url: form.google_maps_url || mapsUrl || null,
     };
 
@@ -139,11 +142,29 @@ export function ClienteForm({
             </>
           )}
           <Field label="Segmento">
-            <Select value={form.segmento_id ?? ""} onChange={(e) => set("segmento_id", e.target.value ? Number(e.target.value) : null)}>
+            <Select
+              value={form.segmento_id ? String(form.segmento_id) : (typeof form.segmento_texto === "string" ? "outro" : "")}
+              onChange={(e) => {
+                const v = e.target.value;
+                if (v === "outro") {
+                  set("segmento_id", null);
+                  set("segmento_texto", form.segmento_texto ?? "");
+                } else {
+                  set("segmento_id", v ? Number(v) : null);
+                  set("segmento_texto", null);
+                }
+              }}
+            >
               <option value="">—</option>
               {segmentos.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
+              <option value="outro">Outro (digitar)</option>
             </Select>
           </Field>
+          {typeof form.segmento_texto === "string" && !form.segmento_id && (
+            <Field label="Segmento (texto livre)">
+              <Input value={form.segmento_texto} onChange={(e) => set("segmento_texto", e.target.value)} />
+            </Field>
+          )}
         </CardBody>
       </Card>
 

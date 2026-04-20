@@ -21,7 +21,7 @@ export function SimpleCrud({
   tituloSingular,
   initialRows,
 }: {
-  tabela: "cargos" | "tipos_servico";
+  tabela: "cargos" | "tipos_servico" | "bairros" | "segmentos";
   titulo: string;
   tituloSingular: string;
   initialRows: Row[];
